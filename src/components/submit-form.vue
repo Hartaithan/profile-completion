@@ -75,6 +75,8 @@ const handleSubmit: (event: SubmitEvent) => void = async (event) => {
     store.setCompletion(list || [], "completed");
     store.setCalculated(progress);
     showExpiresToast(expires);
+    const extra = { completion: progress.value };
+    window.CrossServiceLink?.showTeaser({ profile, extra });
 
     flow.complete({
       completion_percent: progress.value,

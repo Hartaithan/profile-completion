@@ -53,3 +53,18 @@ export const init = async () => {
 export const capture = (...params: Parameters<PostHog["capture"]>) => {
   return getLoadedPostHog()?.capture(...params);
 };
+
+export const onWidgetEvent = (event: CrossServiceLink.Event) => {
+  switch (event.type) {
+    case "widget_link_click":
+      return capture("promo_widget_clicked", { action: "link", link: event.link });
+    case "widget_learn_more_click":
+      return capture("promo_widget_clicked", { action: "learn_more" });
+    case "widget_never_show_click":
+      return capture("promo_widget_clicked", { action: "never_show" });
+    case "widget_close_click":
+      return capture("promo_widget_clicked", { action: "close" });
+    default:
+      return;
+  }
+};
