@@ -123,7 +123,6 @@
 
   /* cross-service-link cards at the bottom, above the scroll-to-top button (bottom-6, size-9) */
   :root {
-    --csl-top: auto;
     --csl-max-height: calc(100dvh - 6rem);
   }
 
